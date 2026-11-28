@@ -10,6 +10,7 @@ We cannot make photo-real AI video for free, so we make 2D cartoons in code (fre
 If `out/<date>/WORKING.lock` exists and is less than 3 hours old, another session is making that day's episodes right now:
 do NOT make or upload anything for that day (that session uploads them itself); only handle older days.
 The session that made the lock deletes it when done.
+If `out/<date>/upload.json` already exists, that day's episodes are made: do NOT make new ones, only upload the "pending" ones (one at a time).
 
 ## Make one episode
 1. Write `episodes/epNN-<slug>.js` (copy the shape of `episodes/ep01-last-slice.js`). It defines:
