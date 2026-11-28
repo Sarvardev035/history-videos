@@ -87,6 +87,14 @@ S['sizzle'] = lambda: bp_noise(1.2, .3, .9)*(0.6+0.4*np.sin(2*np.pi*13*T(1.2)))*
 S['rain'] = lambda: bp_noise(2.0, .2, .9)*env(int(SR*2.0), .2, .5)*.5
 S['thunder'] = lambda: lp(noise(1.6), .02)*np.exp(-2.5*T(1.6))*6
 S['wind'] = lambda: bp_noise(1.5, .01, .08)*env(int(SR*1.5), .3, .6)*5
+S['horn'] = lambda: lp(sweep(520, 500, .6, 'saw', .03, 30), .25)*env(int(SR*.6), .01, .1)*.6
+S['splash'] = lambda: (bp_noise(.7, .05, .7)*np.exp(-5*T(.7))*1.4+np.concatenate([tone(f, .1, (1,), 30) for f in (900, 1300, 700, 1100, 800, 1200, 950)])*.15)
+S['splat'] = lambda: (lp(noise(.25), .15)*np.exp(-18*T(.25))*3+sweep(300, 80, .25)*np.exp(-12*T(.25))*.6)
+S['spray'] = lambda: bp_noise(2.4, .3, .95)*env(int(SR*2.4), .05, .4)*.7
+S['ring'] = lambda: np.concatenate([(tone(2200, .05, (1, .5), 20)+tone(2600, .05, (1,), 20))*.5 for _ in range(16)])
+S['clang'] = lambda: (tone(523, 1.0, (1, .8, .6, .5), 4)+tone(740, 1.0, (1, .5), 5)+bp_noise(1.0, .3, .95)*np.exp(-20*T(1.0)))*.5
+S['crash'] = lambda: (bp_noise(.8, .1, .95)*np.exp(-6*T(.8))+np.concatenate([tone(f, .12, (1,), 25) for f in (2000, 2600, 1800, 3000, 2300, 1500, 2800)])[:int(SR*.8)]*.3)*.5
+S['snore'] = lambda: np.concatenate([lp(noise(.7), .05)*np.sin(np.pi*T(.7)/.7)*2.2, np.zeros(int(SR*.15)), sweep(900, 1300, .35)*np.sin(np.pi*T(.35)/.35)*.12])
 S['gulp'] = lambda: sweep(300, 150, .12)*env(int(SR*.12))*.7
 
 def music(dur, bpm, duck):

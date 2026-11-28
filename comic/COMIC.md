@@ -8,7 +8,7 @@ We cannot make photo-real AI video for free, so we make 2D cartoons in code (fre
 
 ## Lock
 If `out/<date>/WORKING.lock` exists and is less than 3 hours old, another session is making that day's episodes right now:
-do NOT make new episodes for that day; only upload finished ones whose upload.json status is pending.
+do NOT make or upload anything for that day (that session uploads them itself); only handle older days.
 The session that made the lock deletes it when done.
 
 ## Make one episode
@@ -32,6 +32,12 @@ The session that made the lock deletes it when done.
   If a new prop is reusable, add it to comic.html and list it here.
 - SFX names (engine/sfx.py, all synthesized): ding whoosh sting creep tick alert whistle question suspense stretch pop clack boing pow bonk
   slideup slidedown thud flap zip tweet chomp snap laugh sadtrombone. Add new ones in sfx.py when a gag needs them.
+
+## Skills to use every run (Xoji connected them 2026-11-28)
+- anthropic-skills:be-creative: generate many scenario ideas, pick the strongest and most different from the episode log.
+- anthropic-skills:red-team: attack the chosen script before animating (is the twist surprising? is any beat confusing without words?).
+- anthropic-skills:youtube-shorts-uz: hooks, titles, descriptions, hashtags (keep the video itself wordless; titles in English).
+- If upload.json status starts with MANUAL, Xoji uploads it by hand: never upload it.
 
 ## What makes it funny (rules for every episode)
 - First 1 s: something already happening (zoom-out, flash, motion). No slow start.
@@ -57,6 +63,7 @@ The session that made the lock deletes it when done.
 - execute_action connector youtube, account 127147, action upload_video, privacy_status "public" (never private/scheduled).
 - YouTube's free API quota is about 6 uploads a day for the whole channel (each upload costs 1,600 of 10,000 units).
   So 5 Shorts a day fits only if nothing else is uploaded. Upload after 08:10 UTC (13:10 Tashkent) when the quota resets.
+- LEARNED 2026-11-28: YouTube may allow only ~1 upload, then "rate-limited" again for hours. Upload one at a time, oldest first; if refused, leave the rest pending for the next run (don't loop).
 - Write the video id into upload.json "status". Never upload a file twice. If rate-limited, leave "pending" and the next run retries first.
 
 ## Episode log (never repeat a character set or scenario)
@@ -66,3 +73,8 @@ The session that made the lock deletes it when done.
 - 2026-11-28 ep03 "Balloon Gains" (backfire): Twig (skinny pink, red headband) can't lift a barbell, ties balloons to it, floats away; Brick (wide blue, black cap) laughs and gets the falling plates. Gym. 23.2 s.
 - 2026-11-28 ep04 "The Only Shade" (rivalry): Melo (round yellow) vs Chili (tall red, green top hat) squeeze into one lamp-post shadow; umbrella escalation, Melo melts, Chili flies off on a giant umbrella, the sun moves the shade, rain cloud, they share the umbrella. Hot street. 24.4 s.
 - 2026-11-28 ep05 "The Magic Hat" (backfire): Zibo (purple magician, mustache) pulls a fish, a sock, an angry chicken, then a giant glove pulls him into the hat; a bunny with his mustache pops out and pulls out a tiny Zibo. Theater stage. 23.4 s.
+- 2026-11-29 ep06 "Trick Candles" (rivalry): Bobo (blue party hat) vs friend (lime) can't blow out relighting candles; fan, bucket, extinguisher foam; the flame ends up on Bobo's hat. Party room. 23.4 s.
+- 2026-11-29 ep07 "Lost Socks" (secret world): Mop (orange) opens the washing machine and finds a sock village inside; spin cycle; the machine swallows his shoe. Laundry room. 23.6 s.
+- 2026-11-29 ep08 "Snooze Wars" (rivalry): Sleepy (peach, purple beanie) vs alarm clocks: slap, pillow, window throw, three clocks march back, earmuffs, the clocks fall asleep, he wakes them with a pot and spoon. Bedroom. 24.0 s.
+- 2026-11-29 ep09 "Selfie Crab" (backfire): lavender bean (orange cap) tries beach selfies; a crab photobombs each one (polaroid freeze frames), steals the phone, takes a selfie with its crab family; final group selfie. Beach. 24.0 s.
+- 2026-11-29 ep10 "Barber Sneeze" (backfire): mint barber (mustache, brown quiff) sneezes and shaves a stripe in a pink customer's afro, shaves it all; the shiny head reflects the sun, blinds him, he shaves his own stripe; customer finishes the job, both bald. Barber shop. 23.6 s.

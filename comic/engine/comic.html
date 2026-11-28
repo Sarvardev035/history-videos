@@ -40,7 +40,7 @@ function drawChar(sp,p,t){
  const wp=p.walk;const la=wp==null?0:Math.sin(wp*2*PI)*18,lb=wp==null?0:-la;
  for(const[side,sw] of[[-1,la],[1,lb]]){const hx=side*w*.22*sx;
   line([hx,-legL*sy+2,hx+sw*.6,-6-Math.max(0,sw*.3)],OUT,14);ctx.lineWidth=14;
-  ell(hx+sw*.6+side*12,-6-Math.max(0,sw*.3),24,12,sp.shoe||'#2b2b36',OUT,6)}
+  ell(hx+sw*.6+side*12,-6-Math.max(0,sw*.3),side>0&&p.noShoeR?18:24,side>0&&p.noShoeR?10:12,side>0&&p.noShoeR?'#fff':(sp.shoe||'#2b2b36'),OUT,6)}
  ctx.translate(0,-legL*sy);
  ctx.scale(sx,sy);
  const cy=-h/2; // body center
@@ -106,6 +106,7 @@ function drawChar(sp,p,t){
  else if(sp.hat==='tuft'){for(let i=-1;i<=1;i++){ctx.beginPath();ctx.moveTo(i*14,top+6);ctx.quadraticCurveTo(i*30,top-60,i*40+10,top-50+Math.sin(t*6+i)*4);path(null,OUT,10)}}
  else if(sp.hat==='beanie'){ctx.beginPath();ctx.arc(0,top+bh*.3,bw*.7,PI,2*PI);ctx.closePath();path(hc);rrect(-bw*.75,top+bh*.18,bw*1.5,34,14,shade(hc,.3));ell(0,top+bh*.3-bw*.7-8,22,22,shade(hc,.4))}
  else if(sp.hat==='band'){ctx.save();ctx.beginPath();ctx.moveTo(0,cy-bh);ctx.bezierCurveTo(bw*1.05,cy-bh,bw*1.1,cy+bh*.2,bw*.95,cy+bh*.7);ctx.lineTo(-bw*.95,cy+bh*.7);ctx.bezierCurveTo(-bw*1.1,cy+bh*.2,-bw*1.05,cy-bh,0,cy-bh);ctx.clip();rrect(-bw*1.2,top+bh*.12,bw*2.4,30,0,hc,OUT,6);ctx.restore();line([bw*.9,top+bh*.18,bw*1.3,top+bh*.1+Math.sin(t*8)*8],hc,12);line([bw*.9,top+bh*.2,bw*1.25,top+bh*.3+Math.sin(t*8+1)*8],hc,12)}
+ else if(sp.hat==='party'){if(!p.noHat){ctx.save();ctx.translate(bw*.05,top+10);ctx.rotate((p.hatTilt||0)-.08);ctx.beginPath();ctx.moveTo(-bw*.42,0);ctx.lineTo(0,-150);ctx.lineTo(bw*.42,0);ctx.closePath();path(hc);ctx.save();ctx.clip();for(let i=0;i<5;i++){ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(-bw,-30-i*34,bw*2,12)}ctx.restore();ctx.beginPath();ctx.moveTo(-bw*.42,0);ctx.lineTo(0,-150);ctx.lineTo(bw*.42,0);path(null);ell(0,-152,16,16,'#ffd23f',OUT,5);ctx.restore()}}
  else if(sp.hat==='crown'){ctx.beginPath();ctx.moveTo(-bw*.5,top+10);ctx.lineTo(-bw*.5,top-60);ctx.lineTo(-bw*.25,top-25);ctx.lineTo(0,top-75);ctx.lineTo(bw*.25,top-25);ctx.lineTo(bw*.5,top-60);ctx.lineTo(bw*.5,top+10);ctx.closePath();path('#ffcc22')}
  // arms on top
  const hl=arm(-1,p.armL??-60,p.reachL,p.holdL),hr=arm(1,p.armR??-60,p.reachR,p.holdR);
