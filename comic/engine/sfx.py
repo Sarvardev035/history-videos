@@ -95,6 +95,9 @@ S['ring'] = lambda: np.concatenate([(tone(2200, .05, (1, .5), 20)+tone(2600, .05
 S['clang'] = lambda: (tone(523, 1.0, (1, .8, .6, .5), 4)+tone(740, 1.0, (1, .5), 5)+bp_noise(1.0, .3, .95)*np.exp(-20*T(1.0)))*.5
 S['crash'] = lambda: (bp_noise(.8, .1, .95)*np.exp(-6*T(.8))+np.concatenate([tone(f, .12, (1,), 25) for f in (2000, 2600, 1800, 3000, 2300, 1500, 2800)])[:int(SR*.8)]*.3)*.5
 S['snore'] = lambda: np.concatenate([lp(noise(.7), .05)*np.sin(np.pi*T(.7)/.7)*2.2, np.zeros(int(SR*.15)), sweep(900, 1300, .35)*np.sin(np.pi*T(.35)/.35)*.12])
+S['coin'] = lambda: np.concatenate([tone(2637, .06, (1, .3), 30), tone(3520, .25, (1, .2), 14)])*.45
+S['whir'] = lambda: (sweep(180, 260, .7)*.5+bp_noise(.7, .2, .9)*.3)*np.sin(np.pi*T(.7)/.7)*.6
+S['hum'] = lambda: (tone(110, 1.5, (1, .5, .25), .2)*.15)*np.sin(np.pi*T(1.5)/1.5)
 S['gulp'] = lambda: sweep(300, 150, .12)*env(int(SR*.12))*.7
 
 def music(dur, bpm, duck):

@@ -1,7 +1,7 @@
 # Daily wordless comic Shorts (Xoji's plan from 2026-11-28; replaces the history videos)
 
 Xoji (2026-11-28): history videos got few views, so the channel switches to funny cartoon Shorts.
-5 Shorts every day, NO long videos. Every Short has NEW original characters and a NEW funny scenario,
+1 Short every day since 2026-12-03 (was 5), best quality, NO long videos. Every Short has NEW original characters and a NEW funny scenario,
 and NO words (no speech, no on-screen text), so people in every country understand it.
 Style reference Xoji liked: an AI-made clip of two dogs cooking (setup -> trick -> backfire -> laugh).
 We cannot make photo-real AI video for free, so we make 2D cartoons in code (free, original, no copyright risk).
@@ -11,6 +11,28 @@ If `out/<date>/WORKING.lock` exists and is less than 3 hours old, another sessio
 do NOT make or upload anything for that day (that session uploads them itself); only handle older days.
 The session that made the lock deletes it when done.
 If `out/<date>/upload.json` already exists, that day's episodes are made: do NOT make new ones, only upload the "pending" ones (one at a time).
+
+
+## Quality mode (1 Short a day) — Xoji's rule from 2026-12-03
+Xoji: "post every day 1 short video ... most ideal one ... modern techniques ... interesting, funny and more natural".
+So: ONE episode per day, made slowly and carefully. Quality over speed.
+- Idea: run the be-creative skill (5+ very different candidates), pick the one with the clearest universal situation
+  (everyday frustration everyone knows: machines, queues, alarms, pets, food) + a surprise twist + a final button gag.
+- Red-team it (red-team skill, lightweight, no subagents): Is it clear with no words? Hook in the first 1.5 s
+  (open IN the problem, not before it)? Are the 3-5 escalation beats each different? Is the twist a real surprise?
+  Fix the weak spots before writing code.
+- Natural acting: anticipation before every big move (lean back / crouch), overshoot ('back' ease), follow-through
+  (`swing()` for things that wobble), a deadpan pause to camera after a failure, reactions held ~0.5 s so they read.
+- Give objects a personality when it helps (ep16: the machine's LED pixel face mocks the hero).
+- Engine PRO mode: put `const PRO=true; window.PRO=true;` at the top of the episode. It turns on auto blinking, breathing,
+  smooth camera shake, and in the final render 60 fps + motion blur + light grade + film grain (render ~3 min).
+  PRO helpers: `layer(key,blur,fn,x0,y0,w,h)` (cache static scenery once, optionally blurred for depth of field),
+  `glow(x,y,r,col,a)`, `softShadow(x,y,rx,ry,a)`, `grade(topCol,bottomCol)`, `swing(t,t0,amp,freq,damp)`.
+  Blur the background wall, keep the floor and characters sharp; light the scene with a glow from the main prop.
+- Camera: slow push-ins on reactions, a close-up hook shot, eased pans (no hard cuts unless it is a gag).
+- Review: contact sheets of 20+ preview frames, then stills of the final mp4. Fix overlaps (characters standing inside each other),
+  things off screen, unreadable faces. Example to copy: `episodes/ep16-snack-machine.js`.
+- A session may make the next day's episode ahead of time in `out/<next date>/` with status "pending"; the daily run then only uploads it.
 
 ## Make one episode
 1. Write `episodes/epNN-<slug>.js` (copy the shape of `episodes/ep01-last-slice.js`). It defines:
@@ -79,3 +101,9 @@ If `out/<date>/upload.json` already exists, that day's episodes are made: do NOT
 - 2026-11-29 ep08 "Snooze Wars" (rivalry): Sleepy (peach, purple beanie) vs alarm clocks: slap, pillow, window throw, three clocks march back, earmuffs, the clocks fall asleep, he wakes them with a pot and spoon. Bedroom. 24.0 s.
 - 2026-11-29 ep09 "Selfie Crab" (backfire): lavender bean (orange cap) tries beach selfies; a crab photobombs each one (polaroid freeze frames), steals the phone, takes a selfie with its crab family; final group selfie. Beach. 24.0 s.
 - 2026-11-29 ep10 "Barber Sneeze" (backfire): mint barber (mustache, brown quiff) sneezes and shaves a stripe in a pink customer's afro, shaves it all; the shiny head reflects the sun, blinds him, he shaves his own stripe; customer finishes the job, both bald. Barber shop. 23.6 s.
+- 2026-12-03 ep11 "Remote Wars" (rivalry): Gus (wide magenta, purple mustache) vs Rin (tall sky-blue, yellow bow) fight over the TV remote on a couch; window-point trick, rubber-arm banana swap, dust-cloud fight, an orange cat sits on the remote (fish channel), hisses, a fish jumps out of the TV to the cat. Living room. 22 s.
+- 2026-12-03 ep12 "Piggy Bank Disco" (secret world): Toki (small brown, gold crown) drops a coin in a pink piggy bank, hears a beat, peeks into the slot: coins throw a neon disco (DJ coin in sunglasses). He shakes it upside down; one coin falls out, frowns and jumps back in; the pig winks and hops away. Bedroom. 22 s.
+- 2026-12-03 ep13 "Grow Juice" (backfire): Indy (indigo blue, straw hat) is impatient with his sprout, pours a whole bottle of glowing grow juice; a giant smiling flower shoots up, sneezes him away in pollen, waters him with a leaf, a tiny flower grows on his head and sneezes on him too. Garden with fence. 22 s.
+- 2026-12-03 ep14 "Snowball Showdown" (rivalry): Puff (round red, green beanie) vs Long (tall purple, yellow cap) behind a snow-block fort; Puff gets hit three times, rolls a giant snowball, Long jumps over it, it smashes the fort, rolls back bigger and swallows both into a snowman; a pigeon adds the carrot nose. Snowy hills. 22 s.
+- 2026-12-03 ep15 "Fishing Trip" (backfire): Olli (dark teal, white mustache, orange beanie) in a rowboat catches a boot, then a tiny fish that laughs and jumps back, then baits a whole sandwich; a giant blue fish yanks him into the lake, sits in the boat wearing his beanie and fishes with Olli as the bobber; the boot lands on his head. Lake. 22 s.
+- 2026-12-04 ep16 "The Snack Machine" (rivalry + twist, PRO quality): Dex (tall steel-blue office guy, red tie) vs a vending machine with an LED pixel face that mocks him; second coin, shake, kick, rubber arm stuck inside, shoulder charge; a small yellow kid (pink cap) stands ON him to buy a snack, it sticks, she makes sad eyes, the machine shows a heart and pours out everything; Dex tries sad eyes, the machine shoots his coin at his head; the kid shares one candy. Office hallway. 25.6 s.

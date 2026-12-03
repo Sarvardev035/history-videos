@@ -4,7 +4,7 @@
 </head><body><canvas id="c" width="1080" height="1920"></canvas>
 <script>
 // ===== Wordless comic engine. An episode file defines: DUR, CUES, CAST, scene(t) =====
-const W=1080,H=1920;const cv=document.getElementById('c');const ctx=cv.getContext('2d');
+const W=1080,H=1920;const cv=document.getElementById('c');let ctx=cv.getContext('2d');
 const PI=Math.PI;
 // ---------- timing helpers ----------
 const ease={lin:x=>x,in:x=>x*x,out:x=>1-(1-x)*(1-x),io:x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,
@@ -35,7 +35,7 @@ function drawChar(sp,p,t){
  ctx.save();ctx.globalAlpha=.18;ell(0,4,w*.55*(p.shadow??1),16,'#000',null);ctx.restore();
  const lift=p.lift||0;ctx.translate(0,-lift);
  ctx.rotate((p.rot||0)*PI/180);
- const sx=p.sx??1,sy=p.sy??1;if(p.flip)ctx.scale(-1,1);
+ let sx=p.sx??1,sy=p.sy??1;if(window.PRO&&!p.still){const br=Math.sin(t*2.6+p.x*.013);sy*=1+br*.016;sx*=1-br*.01}if(p.flip)ctx.scale(-1,1);
  // legs
  const wp=p.walk;const la=wp==null?0:Math.sin(wp*2*PI)*18,lb=wp==null?0:-la;
  for(const[side,sw] of[[-1,la],[1,lb]]){const hx=side*w*.22*sx;
@@ -69,7 +69,7 @@ function drawChar(sp,p,t){
  ctx.bezierCurveTo(-bw*1.1,cy+bh*.2,-bw*1.05,cy-bh,0,cy-bh);path(null);
  // face
  const fy=cy-bh*.38,ex=bw*.36,er=Math.min(bw*.3,46);const look=p.look||[0,0];
- const blink=p.blink||0;const eyes=p.eyes||'normal';
+ const blink=p.blink??(window.PRO?autoBlink(t,p.x):0);const eyes=p.eyes||'normal';
  for(const side of[-1,1]){const x=side*ex,y=fy;
   if(eyes==='x'){line([x-er*.6,y-er*.6,x+er*.6,y+er*.6],OUT,10);line([x-er*.6,y+er*.6,x+er*.6,y-er*.6],OUT,10);continue}
   const big=eyes==='big'?1.35:1;const ry=er*1.15*big*(eyes==='squint'?.35:1)*(1-blink*.92);
@@ -149,7 +149,20 @@ function iris(t,cx,cy){ // t 0 open -> 1 closed
  const r=(1-t)*1400;ctx.save();ctx.fillStyle='#000';ctx.beginPath();ctx.rect(0,0,W,H);ctx.arc(cx,cy,Math.max(r,0),0,2*PI,true);ctx.fill();ctx.restore()}
 function halftone(col='rgba(255,255,255,.08)'){ctx.fillStyle=col;for(let y=0;y<H;y+=36)for(let x=(y/36%2)*18;x<W;x+=36){ctx.beginPath();ctx.arc(x,y,6,0,2*PI);ctx.fill()}}
 // camera: cam={x,y,z,rot,shake}
-function withCam(cam,t,fn){ctx.save();const sh=cam.shake||0;const dx=sh?(rnd(Math.floor(t*40))-.5)*sh*2:0,dy=sh?(rnd(Math.floor(t*40)+99)-.5)*sh*2:0;
+function withCam(cam,t,fn){ctx.save();const sh=cam.shake||0;const dx=!sh?0:window.PRO?sh*(Math.sin(t*61)*.6+Math.sin(t*37.3)*.4):(rnd(Math.floor(t*40))-.5)*sh*2,dy=!sh?0:window.PRO?sh*(Math.sin(t*47.1+1)*.6+Math.sin(t*29.9)*.4):(rnd(Math.floor(t*40)+99)-.5)*sh*2;
  ctx.translate(W/2+dx,H/2+dy);ctx.scale(cam.z||1,cam.z||1);ctx.rotate((cam.rot||0)*PI/180);ctx.translate(-(cam.x??W/2),-(cam.y??H/2));fn();ctx.restore()}
+
+// ---------- PRO helpers (episodes set `const PRO=true; window.PRO=true;`) ----------
+function autoBlink(t,seed){const per=3.1+rnd(Math.round(seed||0)*.37+1)*1.7,ph=(t+rnd(Math.round(seed||0)+5)*per)%per;return ph<.16?Math.sin(ph/.16*PI):0}
+const _layers={};
+// cached (optionally blurred) layer: draw static scenery once, reuse every frame. Draws in world coords inside the camera.
+function layer(key,blur,fn,x0=-600,y0=-600,w=W+1200,h=H+1200){let L=_layers[key];if(!L){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+ const main=ctx;ctx=g;ctx.translate(-x0,-y0);fn();ctx=main;if(blur){const c2=document.createElement('canvas');c2.width=w;c2.height=h;const g2=c2.getContext('2d');g2.filter=`blur(${blur}px)`;g2.drawImage(c,0,0);L={c:c2,x0,y0}}else L={c,x0,y0};_layers[key]=L}
+ ctx.drawImage(L.c,L.x0,L.y0)}
+function glow(x,y,r,col,a=.5){ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=a;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.restore()}
+function softShadow(x,y,rx,ry,a=.28){ctx.save();const g=ctx.createRadialGradient(x,y,0,x,y,rx);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.translate(x,y);ctx.scale(1,ry/rx);ctx.translate(-x,-y);ctx.fillRect(x-rx,y-rx,2*rx,2*rx);ctx.restore()}
+function grade(top='rgba(255,170,90,.10)',bottom='rgba(40,60,140,.12)'){ctx.save();const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bottom);ctx.globalCompositeOperation='soft-light';ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore()}
+// damped swing for secondary motion: value after a kick at time t0
+function swing(t,t0,amp,freq=3,damp=2.5){if(t<t0)return 0;const d=t-t0;return amp*Math.sin(d*freq*2*PI)*Math.exp(-d*damp)}
 function render(t){ctx.setTransform(1,1e-9,0,1,0,0);ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);scene(t)}
 </script></body></html>
